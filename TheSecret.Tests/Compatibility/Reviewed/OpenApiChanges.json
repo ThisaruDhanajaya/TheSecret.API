@@ -1,0 +1,647 @@
+[
+  {
+    "Section": "paths",
+    "Name": "/api/admin/reviews",
+    "Pointer": "/get/parameters",
+    "BeforeExists": true,
+    "Before": [
+      {
+        "name": "isApproved",
+        "in": "query",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      {
+        "name": "skip",
+        "in": "query",
+        "schema": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer",
+          "format": "int32",
+          "default": 0
+        }
+      },
+      {
+        "name": "take",
+        "in": "query",
+        "schema": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer",
+          "format": "int32",
+          "default": 20
+        }
+      }
+    ],
+    "AfterExists": true,
+    "After": [
+      {
+        "name": "isApproved",
+        "in": "query",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      {
+        "name": "skip",
+        "in": "query",
+        "schema": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer",
+          "format": "int32",
+          "default": 0
+        }
+      },
+      {
+        "name": "take",
+        "in": "query",
+        "schema": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer",
+          "format": "int32",
+          "default": 20
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "schema": {
+          "pattern": "^(Pending|Approved|Rejected)$",
+          "type": "string"
+        }
+      }
+    ],
+    "Reason": "Optional status filter used by the existing admin moderation screen; legacy isApproved and pagination remain."
+  },
+  {
+    "Section": "paths",
+    "Name": "/api/checkout/fulfilment-options",
+    "Pointer": "/get/parameters",
+    "BeforeExists": true,
+    "Before": [
+      {
+        "name": "productId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "date",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      {
+        "name": "addressId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "district",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "city",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "address",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "latitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "longitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "branchId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "AfterExists": true,
+    "After": [
+      {
+        "name": "productId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "date",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      {
+        "name": "addressId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "district",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "city",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "address",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "latitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "longitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "branchId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "cartItemIds",
+        "in": "query",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      {
+        "name": "quantity",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 1
+        }
+      }
+    ],
+    "Reason": "Reviewed optional cartItemIds and quantity inputs for variant/custom-order checkout."
+  },
+  {
+    "Section": "paths",
+    "Name": "/api/checkout/fulfillment-options",
+    "Pointer": "/get/parameters",
+    "BeforeExists": true,
+    "Before": [
+      {
+        "name": "productId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "date",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      {
+        "name": "addressId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "district",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "city",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "address",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "latitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "longitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "branchId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "AfterExists": true,
+    "After": [
+      {
+        "name": "productId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "date",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      {
+        "name": "addressId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "district",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "city",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "address",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "latitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "longitude",
+        "in": "query",
+        "schema": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      {
+        "name": "branchId",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      {
+        "name": "cartItemIds",
+        "in": "query",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      {
+        "name": "quantity",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 1
+        }
+      }
+    ],
+    "Reason": "Same reviewed inputs on the existing US-spelling alias."
+  },
+  {
+    "Section": "paths",
+    "Name": "/api/users/me",
+    "Pointer": "/put",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "tags": [
+        "Users"
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateCustomerProfileRequest"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateCustomerProfileRequest"
+            }
+          },
+          "application/*+json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateCustomerProfileRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "Reason": "Additional PUT operation for customer profile updates; existing operations remain."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AddCartItemRequest",
+    "Pointer": "/properties/productVariantId",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": "integer",
+      "format": "int32",
+      "nullable": true
+    },
+    "Reason": "Nullable variant selection."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AssignDeliveryRequest",
+    "Pointer": "/required",
+    "BeforeExists": true,
+    "Before": [
+      "riderName",
+      "riderPhone"
+    ],
+    "AfterExists": false,
+    "After": null,
+    "Reason": "Staff-based assignment permits omitted rider fields and adds optional deliveryStaffId."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AssignDeliveryRequest",
+    "Pointer": "/properties/riderName/minLength",
+    "BeforeExists": true,
+    "Before": 1,
+    "AfterExists": false,
+    "After": null,
+    "Reason": "Staff-based assignment permits omitted rider fields and adds optional deliveryStaffId."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AssignDeliveryRequest",
+    "Pointer": "/properties/riderName/nullable",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": true,
+    "Reason": "Staff-based assignment permits omitted rider fields and adds optional deliveryStaffId."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AssignDeliveryRequest",
+    "Pointer": "/properties/riderPhone/minLength",
+    "BeforeExists": true,
+    "Before": 1,
+    "AfterExists": false,
+    "After": null,
+    "Reason": "Staff-based assignment permits omitted rider fields and adds optional deliveryStaffId."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AssignDeliveryRequest",
+    "Pointer": "/properties/riderPhone/nullable",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": true,
+    "Reason": "Staff-based assignment permits omitted rider fields and adds optional deliveryStaffId."
+  },
+  {
+    "Section": "schemas",
+    "Name": "AssignDeliveryRequest",
+    "Pointer": "/properties/deliveryStaffId",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": "integer",
+      "format": "int32",
+      "nullable": true
+    },
+    "Reason": "Staff-based assignment permits omitted rider fields and adds optional deliveryStaffId."
+  },
+  {
+    "Section": "schemas",
+    "Name": "BannerRequest",
+    "Pointer": "/properties/isFullImage",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "type": "boolean"
+    },
+    "Reason": "Full-image banner mode verified in production schema and local frontend tests."
+  },
+  {
+    "Section": "schemas",
+    "Name": "CheckoutCartItem",
+    "Pointer": "/properties/productVariantId",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": "integer",
+      "format": "int32",
+      "nullable": true
+    },
+    "Reason": "Nullable variant selection."
+  },
+  {
+    "Section": "schemas",
+    "Name": "CheckoutRequest",
+    "Pointer": "/properties/productVariantId",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": "integer",
+      "format": "int32",
+      "nullable": true
+    },
+    "Reason": "Nullable variant selection."
+  },
+  {
+    "Section": "schemas",
+    "Name": "DeliveryPolicyRequest",
+    "Pointer": "/properties/standardMinDeliveryDays",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "maximum": 180,
+      "minimum": 0,
+      "type": "integer",
+      "format": "int32",
+      "nullable": true
+    },
+    "Reason": "Optional standard delivery day range."
+  },
+  {
+    "Section": "schemas",
+    "Name": "DeliveryPolicyRequest",
+    "Pointer": "/properties/standardMaxDeliveryDays",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "maximum": 180,
+      "minimum": 0,
+      "type": "integer",
+      "format": "int32",
+      "nullable": true
+    },
+    "Reason": "Optional standard delivery day range."
+  },
+  {
+    "Section": "schemas",
+    "Name": "InitiatePaymentRequest",
+    "Pointer": "/properties/expectedAmount",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "type": "number",
+      "format": "double",
+      "nullable": true
+    },
+    "Reason": "Optional client expected amount."
+  },
+  {
+    "Section": "schemas",
+    "Name": "UserResponse",
+    "Pointer": "/properties/dateOfBirth",
+    "BeforeExists": false,
+    "Before": null,
+    "AfterExists": true,
+    "After": {
+      "type": "string",
+      "format": "date",
+      "nullable": true
+    },
+    "Reason": "Optional customer date of birth."
+  }
+]

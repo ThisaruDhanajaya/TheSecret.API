@@ -1,0 +1,934 @@
+{
+  "Review": "Explicit delta from the original 25-table baseline to the production-verified 71-table EF model. Original columns, constraints, and non-replaced statements must remain.",
+  "TableChanges": [
+    {
+      "Name": "MarketingBanners",
+      "AddedLines": [
+        "[IsFullImage] bit NOT NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "StoreSettings",
+      "AddedLines": [
+        "[WebsiteUrl] nvarchar(2048) NULL",
+        "[LogoUrl] nvarchar(2048) NULL",
+        "[PrimaryColor] nvarchar(7) NULL",
+        "[AccentColor] nvarchar(7) NULL",
+        "[IsAiChatEnabled] bit NOT NULL",
+        "[IsSupportChatEnabled] bit NOT NULL",
+        "[PaymentConfigurationJson] nvarchar(max) NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "Users",
+      "AddedLines": [
+        "[DateOfBirth] date NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "Orders",
+      "AddedLines": [
+        "[CodFee] decimal(18,2) NOT NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "DeliveryPolicies",
+      "AddedLines": [
+        "[StandardMinDeliveryDays] int NULL",
+        "[StandardMaxDeliveryDays] int NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "Products",
+      "AddedLines": [
+        "[SellerVendorId] int NULL",
+        "[HasVariants] bit NOT NULL",
+        "CONSTRAINT [FK_Products_Vendors_SellerVendorId] FOREIGN KEY ([SellerVendorId]) REFERENCES [Vendors] ([Id]) ON DELETE NO ACTION"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "Deliveries",
+      "AddedLines": [
+        "[DeliveryStaffId] int NULL",
+        "CONSTRAINT [FK_Deliveries_DeliveryStaff_DeliveryStaffId] FOREIGN KEY ([DeliveryStaffId]) REFERENCES [DeliveryStaff] ([Id]) ON DELETE NO ACTION"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "Payments",
+      "AddedLines": [
+        "[BillingName] nvarchar(150) NULL",
+        "[BillingEmail] nvarchar(255) NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "CartItems",
+      "AddedLines": [
+        "[ProductVariantId] int NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "ProductReviews",
+      "AddedLines": [
+        "[Images] nvarchar(max) NOT NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    },
+    {
+      "Name": "OrderItems",
+      "AddedLines": [
+        "[SellerVendorId] int NULL",
+        "[ProductVariantId] int NULL"
+      ],
+      "Reason": "Reviewed existing-column-preserving additions; all current mapped metadata verified in production."
+    }
+  ],
+  "NewTables": [
+    {
+      "Name": "AiConversations",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[CustomerId] nvarchar(100) NOT NULL",
+        "[Mode] nvarchar(30) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[AssignedAgentId] nvarchar(100) NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_AiConversations] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "BrandStories",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[BrandId] int NULL",
+        "[Title] nvarchar(250) NOT NULL",
+        "[Description] nvarchar(max) NULL",
+        "[IsActive] bit NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_BrandStories] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "CakeDesigns",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[Name] nvarchar(150) NOT NULL",
+        "[CakeType] nvarchar(100) NOT NULL",
+        "[Size] nvarchar(100) NOT NULL",
+        "[Flavor] nvarchar(100) NOT NULL",
+        "[Description] nvarchar(2000) NULL",
+        "[ImageUrl] nvarchar(500) NULL",
+        "[StartingPrice] decimal(18,2) NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "CONSTRAINT [PK_CakeDesigns] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "DeliveryStaff",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[FullName] nvarchar(100) NOT NULL",
+        "[Phone] nvarchar(20) NOT NULL",
+        "[Email] nvarchar(254) NULL",
+        "[VehicleNumber] nvarchar(50) NULL",
+        "[Notes] nvarchar(1000) NULL",
+        "[IsActive] bit NOT NULL",
+        "[IsDeleted] bit NOT NULL",
+        "[PhotoPath] nvarchar(100) NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_DeliveryStaff] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "EmailLogs",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[RecipientEmail] nvarchar(max) NOT NULL",
+        "[Subject] nvarchar(max) NOT NULL",
+        "[Body] nvarchar(max) NOT NULL",
+        "[Status] nvarchar(max) NOT NULL",
+        "[ErrorMessage] nvarchar(max) NULL",
+        "[OrderId] int NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[SentAt] datetime2 NULL",
+        "CONSTRAINT [PK_EmailLogs] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "GiftBoxTemplates",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[Name] nvarchar(150) NOT NULL",
+        "[BoxType] nvarchar(20) NOT NULL",
+        "[Description] nvarchar(max) NULL",
+        "[ImageUrl] nvarchar(max) NULL",
+        "[Budget] decimal(18,2) NOT NULL",
+        "[SellingPrice] decimal(18,2) NOT NULL",
+        "[MinItems] int NOT NULL",
+        "[MaxItems] int NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "[AllowCustomization] bit NOT NULL DEFAULT CAST(1 AS bit)",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_GiftBoxTemplates] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "ProductContentSections",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[SectionType] nvarchar(60) NOT NULL",
+        "[Title] nvarchar(250) NULL",
+        "[Description] nvarchar(max) NULL",
+        "[ContentJson] nvarchar(max) NOT NULL",
+        "[ImageUrl] nvarchar(2048) NULL",
+        "[SortOrder] int NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "CONSTRAINT [PK_ProductContentSections] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "ProductSpecifications",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[Name] nvarchar(150) NOT NULL",
+        "[Value] nvarchar(1000) NOT NULL",
+        "[SortOrder] int NOT NULL",
+        "CONSTRAINT [PK_ProductSpecifications] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "ReturnPolicies",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[Scope] int NOT NULL",
+        "[TargetId] int NOT NULL",
+        "[IsReturnable] bit NOT NULL",
+        "[ReturnDays] int NOT NULL",
+        "[AllowDamaged] bit NOT NULL",
+        "[AllowWrongItem] bit NOT NULL",
+        "[AllowDefective] bit NOT NULL",
+        "[AllowChangeOfMind] bit NOT NULL",
+        "[RequiresImages] bit NOT NULL",
+        "[RequiresPickup] bit NOT NULL",
+        "[AllowReplacement] bit NOT NULL",
+        "[AllowPartialRefund] bit NOT NULL",
+        "[PolicyDescription] nvarchar(max) NULL",
+        "[IsActive] bit NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_ReturnPolicies] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "RolePermissions",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[RoleName] nvarchar(50) NOT NULL",
+        "[PermissionKey] nvarchar(100) NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_RolePermissions] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "SupportFaqs",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[Category] nvarchar(100) NOT NULL",
+        "[Question] nvarchar(500) NOT NULL",
+        "[Answer] nvarchar(4000) NOT NULL",
+        "[IsPublished] bit NOT NULL",
+        "[DisplayOrder] int NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "CONSTRAINT [PK_SupportFaqs] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "Vendors",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[BusinessName] nvarchar(150) NOT NULL",
+        "[Description] nvarchar(2000) NULL",
+        "[LogoUrl] nvarchar(2048) NULL",
+        "[BannerUrl] nvarchar(2048) NULL",
+        "[WebsiteUrl] nvarchar(2048) NULL",
+        "[ContactPerson] nvarchar(100) NULL",
+        "[Email] nvarchar(max) NOT NULL",
+        "[Phone] nvarchar(20) NOT NULL",
+        "[Address] nvarchar(250) NULL",
+        "[District] nvarchar(100) NULL",
+        "[VendorType] nvarchar(50) NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_Vendors] PRIMARY KEY ([Id])"
+      ]
+    },
+    {
+      "Name": "AiChatMessages",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ConversationId] int NOT NULL",
+        "[SenderType] nvarchar(20) NOT NULL",
+        "[Content] nvarchar(max) NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_AiChatMessages] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_AiChatMessages_AiConversations_ConversationId] FOREIGN KEY ([ConversationId]) REFERENCES [AiConversations] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "BrandStorySlides",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[BrandStoryId] int NOT NULL",
+        "[ImageUrl] nvarchar(2048) NOT NULL",
+        "[Title] nvarchar(max) NULL",
+        "[Description] nvarchar(max) NULL",
+        "[LinkUrl] nvarchar(max) NULL",
+        "[SortOrder] int NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "CONSTRAINT [PK_BrandStorySlides] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_BrandStorySlides_BrandStories_BrandStoryId] FOREIGN KEY ([BrandStoryId]) REFERENCES [BrandStories] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ChatMessages",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[CustomerId] int NOT NULL",
+        "[SenderId] int NOT NULL",
+        "[Message] nvarchar(4000) NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_ChatMessages] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ChatMessages_Users_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_ChatMessages_Users_SenderId] FOREIGN KEY ([SenderId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "PermissionAuditLogs",
+      "Lines": [
+        "[Id] bigint NOT NULL IDENTITY",
+        "[RoleName] nvarchar(50) NOT NULL",
+        "[Action] nvarchar(30) NOT NULL",
+        "[Details] nvarchar(2000) NOT NULL",
+        "[ChangedByUserId] int NOT NULL",
+        "[ChangedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_PermissionAuditLogs] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_PermissionAuditLogs_Users_ChangedByUserId] FOREIGN KEY ([ChangedByUserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "StaffMessages",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[SenderId] int NOT NULL",
+        "[RecipientId] int NOT NULL",
+        "[Message] nvarchar(4000) NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_StaffMessages] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_StaffMessages_Users_RecipientId] FOREIGN KEY ([RecipientId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_StaffMessages_Users_SenderId] FOREIGN KEY ([SenderId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "StoreFollows",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[StoreId] int NOT NULL",
+        "[UserId] int NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_StoreFollows] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_StoreFollows_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "VendorBranches",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[VendorId] int NOT NULL",
+        "[BranchId] int NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "CONSTRAINT [PK_VendorBranches] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_VendorBranches_Branches_BranchId] FOREIGN KEY ([BranchId]) REFERENCES [Branches] ([Id]) ON DELETE CASCADE",
+        "CONSTRAINT [FK_VendorBranches_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "VendorUserAccesses",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[VendorId] int NOT NULL",
+        "[UserId] int NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "CONSTRAINT [PK_VendorUserAccesses] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_VendorUserAccesses_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_VendorUserAccesses_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "CatalogAttribute",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[CategoryId] int NOT NULL",
+        "[SubCategoryId] int NULL",
+        "[ProductTypeId] int NULL",
+        "[Name] nvarchar(60) NOT NULL",
+        "[ValuesJson] nvarchar(max) NOT NULL",
+        "[UseForVariants] bit NOT NULL",
+        "[IsFilterable] bit NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "[DisplayOrder] int NOT NULL",
+        "CONSTRAINT [PK_CatalogAttribute] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CatalogAttribute_Categories_CategoryId] FOREIGN KEY ([CategoryId]) REFERENCES [Categories] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CatalogAttribute_ProductTypes_ProductTypeId] FOREIGN KEY ([ProductTypeId]) REFERENCES [ProductTypes] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CatalogAttribute_SubCategories_SubCategoryId] FOREIGN KEY ([SubCategoryId]) REFERENCES [SubCategories] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "CakeRequests",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[CustomerId] int NOT NULL",
+        "[CakeDesignId] int NULL",
+        "[DesignName] nvarchar(150) NULL",
+        "[CakeType] nvarchar(100) NOT NULL",
+        "[StartingPrice] decimal(18,2) NULL",
+        "[OrderId] int NULL",
+        "[Size] nvarchar(100) NOT NULL",
+        "[Flavor] nvarchar(100) NOT NULL",
+        "[Message] nvarchar(500) NULL",
+        "[ContactNumber] nvarchar(30) NOT NULL",
+        "[DeliveryDate] datetime2 NOT NULL",
+        "[ReferenceImagesJson] nvarchar(max) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[QuotedPrice] decimal(18,2) NULL",
+        "[AdminNotes] nvarchar(2000) NULL",
+        "[ReviewedById] int NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "CONSTRAINT [PK_CakeRequests] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CakeRequests_CakeDesigns_CakeDesignId] FOREIGN KEY ([CakeDesignId]) REFERENCES [CakeDesigns] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CakeRequests_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CakeRequests_Users_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CakeRequests_Users_ReviewedById] FOREIGN KEY ([ReviewedById]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "CalendarEvents",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[Title] nvarchar(200) NOT NULL",
+        "[Description] nvarchar(2000) NULL",
+        "[StartAt] datetime2 NOT NULL",
+        "[EndAt] datetime2 NOT NULL",
+        "[IsAllDay] bit NOT NULL",
+        "[Category] nvarchar(30) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[Color] nvarchar(7) NOT NULL",
+        "[OrderId] int NULL",
+        "[VendorId] int NULL",
+        "[BranchId] int NULL",
+        "[CreatedByUserId] int NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "CONSTRAINT [PK_CalendarEvents] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CalendarEvents_Branches_BranchId] FOREIGN KEY ([BranchId]) REFERENCES [Branches] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CalendarEvents_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CalendarEvents_Users_CreatedByUserId] FOREIGN KEY ([CreatedByUserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CalendarEvents_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "CustomerReturnRequests",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[UserId] int NOT NULL",
+        "[OrderId] int NOT NULL",
+        "[Reason] nvarchar(2000) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_CustomerReturnRequests] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CustomerReturnRequests_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CustomerReturnRequests_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "CustomGiftBoxes",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[OrderId] int NULL",
+        "[AdminNotes] nvarchar(2000) NULL",
+        "[GiftBoxTemplateId] int NOT NULL",
+        "[CustomerId] nvarchar(30) NOT NULL",
+        "[Budget] decimal(18,2) NOT NULL",
+        "[SellingPrice] decimal(18,2) NOT NULL",
+        "[SelectedTotal] decimal(18,2) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[GiftMessage] nvarchar(max) NULL",
+        "[RecipientName] nvarchar(max) NULL",
+        "[RecipientPhone] nvarchar(max) NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_CustomGiftBoxes] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CustomGiftBoxes_GiftBoxTemplates_GiftBoxTemplateId] FOREIGN KEY ([GiftBoxTemplateId]) REFERENCES [GiftBoxTemplates] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CustomGiftBoxes_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "ProductReturns",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ReturnNumber] nvarchar(30) NOT NULL",
+        "[OrderId] int NOT NULL",
+        "[CustomerId] nvarchar(max) NOT NULL",
+        "[Reason] int NOT NULL",
+        "[Description] nvarchar(max) NOT NULL",
+        "[Status] int NOT NULL",
+        "[Resolution] int NOT NULL",
+        "[RefundStatus] int NOT NULL",
+        "[RefundAmount] decimal(18,2) NOT NULL",
+        "[AdminNotes] nvarchar(max) NULL",
+        "[RejectionReason] nvarchar(max) NULL",
+        "[ReviewedBy] nvarchar(max) NULL",
+        "[PickupAddress] nvarchar(max) NULL",
+        "[DeliveryPersonId] nvarchar(max) NULL",
+        "[PickupScheduledAt] datetime2 NULL",
+        "[CollectedAt] datetime2 NULL",
+        "[DeliveredAt] datetime2 NULL",
+        "[ReviewedAt] datetime2 NULL",
+        "[InspectedAt] datetime2 NULL",
+        "[CompletedAt] datetime2 NULL",
+        "[InspectionNotes] nvarchar(max) NULL",
+        "[RefundReference] nvarchar(max) NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NOT NULL",
+        "[IsDeleted] bit NOT NULL",
+        "CONSTRAINT [PK_ProductReturns] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductReturns_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "GiftBoxAllowedProducts",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[GiftBoxTemplateId] int NOT NULL",
+        "[ProductId] int NOT NULL",
+        "CONSTRAINT [PK_GiftBoxAllowedProducts] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_GiftBoxAllowedProducts_GiftBoxTemplates_GiftBoxTemplateId] FOREIGN KEY ([GiftBoxTemplateId]) REFERENCES [GiftBoxTemplates] ([Id]) ON DELETE CASCADE",
+        "CONSTRAINT [FK_GiftBoxAllowedProducts_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "GiftBoxDefaultItem",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[GiftBoxTemplateId] int NOT NULL",
+        "[ProductId] int NOT NULL",
+        "[Quantity] int NOT NULL",
+        "CONSTRAINT [PK_GiftBoxDefaultItem] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_GiftBoxDefaultItem_GiftBoxTemplates_GiftBoxTemplateId] FOREIGN KEY ([GiftBoxTemplateId]) REFERENCES [GiftBoxTemplates] ([Id]) ON DELETE CASCADE",
+        "CONSTRAINT [FK_GiftBoxDefaultItem_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "ProductAttributeValue",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[AttributeId] int NOT NULL",
+        "[Value] nvarchar(100) NOT NULL",
+        "CONSTRAINT [PK_ProductAttributeValue] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductAttributeValue_CatalogAttribute_AttributeId] FOREIGN KEY ([AttributeId]) REFERENCES [CatalogAttribute] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_ProductAttributeValue_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductMedia",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[MediaType] nvarchar(20) NOT NULL",
+        "[Url] nvarchar(2048) NOT NULL",
+        "[ThumbnailUrl] nvarchar(2048) NULL",
+        "[AltText] nvarchar(300) NULL",
+        "[Title] nvarchar(200) NULL",
+        "[IsPrimary] bit NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "[SortOrder] int NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_ProductMedia] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductMedia_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductOptions",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[Name] nvarchar(60) NOT NULL",
+        "[IsRequired] bit NOT NULL",
+        "[DisplayOrder] int NOT NULL",
+        "CONSTRAINT [PK_ProductOptions] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductOptions_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductQuestions",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[CustomerId] int NOT NULL",
+        "[Question] nvarchar(1000) NOT NULL",
+        "[Answer] nvarchar(4000) NULL",
+        "[IsPublished] bit NOT NULL",
+        "[AnsweredById] int NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[AnsweredAt] datetime2 NULL",
+        "CONSTRAINT [PK_ProductQuestions] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductQuestions_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_ProductQuestions_Users_AnsweredById] FOREIGN KEY ([AnsweredById]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_ProductQuestions_Users_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "ProductVariants",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[Name] nvarchar(100) NOT NULL",
+        "[PriceAdjustment] decimal(18,2) NOT NULL",
+        "[SKU] nvarchar(100) NOT NULL",
+        "[CombinationKey] nvarchar(500) NOT NULL",
+        "[Price] decimal(18,2) NOT NULL",
+        "[CompareAtPrice] decimal(18,2) NULL",
+        "[StockQuantity] int NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "[IsActive] bit NOT NULL",
+        "CONSTRAINT [PK_ProductVariants] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductVariants_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductVideos",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductId] int NOT NULL",
+        "[Title] nvarchar(200) NOT NULL",
+        "[Description] nvarchar(max) NULL",
+        "[VideoUrl] nvarchar(2048) NOT NULL",
+        "[ThumbnailUrl] nvarchar(2048) NULL",
+        "[VideoType] nvarchar(30) NOT NULL",
+        "[DurationSeconds] int NULL",
+        "[SortOrder] int NOT NULL",
+        "[IsActive] bit NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "CONSTRAINT [PK_ProductVideos] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductVideos_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "VendorProducts",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[VendorId] int NOT NULL",
+        "[ProductId] int NOT NULL",
+        "[PurchasePrice] decimal(18,2) NOT NULL",
+        "[IsAvailable] bit NOT NULL",
+        "[LeadTimeDays] int NULL",
+        "CONSTRAINT [PK_VendorProducts] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_VendorProducts_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE CASCADE",
+        "CONSTRAINT [FK_VendorProducts_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "CustomGiftBoxItems",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[CustomGiftBoxId] int NOT NULL",
+        "[ProductId] int NOT NULL",
+        "[Quantity] int NOT NULL",
+        "[UnitPrice] decimal(18,2) NOT NULL",
+        "CONSTRAINT [PK_CustomGiftBoxItems] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CustomGiftBoxItems_CustomGiftBoxes_CustomGiftBoxId] FOREIGN KEY ([CustomGiftBoxId]) REFERENCES [CustomGiftBoxes] ([Id]) ON DELETE CASCADE",
+        "CONSTRAINT [FK_CustomGiftBoxItems_Products_ProductId] FOREIGN KEY ([ProductId]) REFERENCES [Products] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "TodoTasks",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[Title] nvarchar(200) NOT NULL",
+        "[Description] nvarchar(3000) NULL",
+        "[Status] nvarchar(20) NOT NULL",
+        "[Priority] nvarchar(20) NOT NULL",
+        "[StartAt] datetime2 NULL",
+        "[DueAt] datetime2 NULL",
+        "[CompletedAt] datetime2 NULL",
+        "[AssignedToUserId] int NULL",
+        "[OrderId] int NULL",
+        "[DeliveryId] int NULL",
+        "[VendorId] int NULL",
+        "[BranchId] int NULL",
+        "[CreatedByUserId] int NOT NULL",
+        "[IsDeleted] bit NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "[UpdatedAt] datetime2 NULL",
+        "CONSTRAINT [PK_TodoTasks] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_TodoTasks_Branches_BranchId] FOREIGN KEY ([BranchId]) REFERENCES [Branches] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_TodoTasks_Deliveries_DeliveryId] FOREIGN KEY ([DeliveryId]) REFERENCES [Deliveries] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_TodoTasks_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_TodoTasks_Users_AssignedToUserId] FOREIGN KEY ([AssignedToUserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_TodoTasks_Users_CreatedByUserId] FOREIGN KEY ([CreatedByUserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_TodoTasks_Vendors_VendorId] FOREIGN KEY ([VendorId]) REFERENCES [Vendors] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "BankTransferClaims",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[PaymentId] int NOT NULL",
+        "[CustomerReference] nvarchar(150) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[VerifiedTransactionId] nvarchar(150) NULL",
+        "[AdminNote] nvarchar(1000) NULL",
+        "[ReviewedByUserId] int NULL",
+        "[SubmittedAt] datetime2 NOT NULL",
+        "[ReviewedAt] datetime2 NULL",
+        "[SenderName] nvarchar(150) NULL",
+        "[TransferDate] datetime2 NULL",
+        "[CustomerNote] nvarchar(500) NULL",
+        "[ProofFileName] nvarchar(200) NULL",
+        "[ProofContentType] nvarchar(50) NULL",
+        "[ProofContent] varbinary(max) NULL",
+        "CONSTRAINT [PK_BankTransferClaims] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_BankTransferClaims_Payments_PaymentId] FOREIGN KEY ([PaymentId]) REFERENCES [Payments] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_BankTransferClaims_Users_ReviewedByUserId] FOREIGN KEY ([ReviewedByUserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "CodCollections",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[PaymentId] int NOT NULL",
+        "[CollectedAmount] decimal(18,2) NOT NULL",
+        "[CollectedByUserId] int NOT NULL",
+        "[Note] nvarchar(1000) NULL",
+        "[CollectedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_CodCollections] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_CodCollections_Payments_PaymentId] FOREIGN KEY ([PaymentId]) REFERENCES [Payments] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_CodCollections_Users_CollectedByUserId] FOREIGN KEY ([CollectedByUserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "ReturnStatusHistories",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductReturnId] int NOT NULL",
+        "[FromStatus] int NULL",
+        "[ToStatus] int NOT NULL",
+        "[ChangedBy] nvarchar(max) NOT NULL",
+        "[Notes] nvarchar(max) NULL",
+        "[ChangedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_ReturnStatusHistories] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ReturnStatusHistories_ProductReturns_ProductReturnId] FOREIGN KEY ([ProductReturnId]) REFERENCES [ProductReturns] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductOptionValues",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductOptionId] int NOT NULL",
+        "[Value] nvarchar(100) NOT NULL",
+        "[ColorHex] nvarchar(20) NULL",
+        "[ImageUrl] nvarchar(max) NULL",
+        "[DisplayOrder] int NOT NULL",
+        "CONSTRAINT [PK_ProductOptionValues] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductOptionValues_ProductOptions_ProductOptionId] FOREIGN KEY ([ProductOptionId]) REFERENCES [ProductOptions] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductVariantImages",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductVariantId] int NOT NULL",
+        "[ImageUrl] nvarchar(2048) NOT NULL",
+        "[IsPrimary] bit NOT NULL",
+        "[DisplayOrder] int NOT NULL",
+        "CONSTRAINT [PK_ProductVariantImages] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ProductVariantImages_ProductVariants_ProductVariantId] FOREIGN KEY ([ProductVariantId]) REFERENCES [ProductVariants] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "OrderQuestions",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[OrderId] int NOT NULL",
+        "[OrderItemId] int NULL",
+        "[CustomerId] int NOT NULL",
+        "[Question] nvarchar(2000) NOT NULL",
+        "[Status] nvarchar(30) NOT NULL",
+        "[AssignedVendorId] int NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_OrderQuestions] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_OrderQuestions_OrderItems_OrderItemId] FOREIGN KEY ([OrderItemId]) REFERENCES [OrderItems] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_OrderQuestions_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_OrderQuestions_Users_CustomerId] FOREIGN KEY ([CustomerId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_OrderQuestions_Vendors_AssignedVendorId] FOREIGN KEY ([AssignedVendorId]) REFERENCES [Vendors] ([Id]) ON DELETE NO ACTION"
+      ]
+    },
+    {
+      "Name": "ReturnItems",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[ProductReturnId] int NOT NULL",
+        "[OrderItemId] int NOT NULL",
+        "[ProductId] int NOT NULL",
+        "[ProductName] nvarchar(max) NOT NULL",
+        "[Quantity] int NOT NULL",
+        "[UnitPrice] decimal(18,2) NOT NULL",
+        "[AllowsReplacement] bit NOT NULL",
+        "[AllowsPartialRefund] bit NOT NULL",
+        "[RequiresPickup] bit NOT NULL",
+        "[AllowedReturnDays] int NOT NULL",
+        "[ConditionNotes] nvarchar(max) NULL",
+        "[EvidenceImagesJson] nvarchar(max) NOT NULL",
+        "CONSTRAINT [PK_ReturnItems] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_ReturnItems_OrderItems_OrderItemId] FOREIGN KEY ([OrderItemId]) REFERENCES [OrderItems] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_ReturnItems_ProductReturns_ProductReturnId] FOREIGN KEY ([ProductReturnId]) REFERENCES [ProductReturns] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "ProductVariantValues",
+      "Lines": [
+        "[ProductVariantId] int NOT NULL",
+        "[ProductOptionValueId] int NOT NULL",
+        "CONSTRAINT [PK_ProductVariantValues] PRIMARY KEY ([ProductVariantId], [ProductOptionValueId])",
+        "CONSTRAINT [FK_ProductVariantValues_ProductOptionValues_ProductOptionValueId] FOREIGN KEY ([ProductOptionValueId]) REFERENCES [ProductOptionValues] ([Id]) ON DELETE NO ACTION",
+        "CONSTRAINT [FK_ProductVariantValues_ProductVariants_ProductVariantId] FOREIGN KEY ([ProductVariantId]) REFERENCES [ProductVariants] ([Id]) ON DELETE CASCADE"
+      ]
+    },
+    {
+      "Name": "OrderQuestionReplies",
+      "Lines": [
+        "[Id] int NOT NULL IDENTITY",
+        "[OrderQuestionId] int NOT NULL",
+        "[SenderId] int NOT NULL",
+        "[SenderRole] nvarchar(20) NOT NULL",
+        "[IsInternal] bit NOT NULL",
+        "[Message] nvarchar(4000) NOT NULL",
+        "[CreatedAt] datetime2 NOT NULL",
+        "CONSTRAINT [PK_OrderQuestionReplies] PRIMARY KEY ([Id])",
+        "CONSTRAINT [FK_OrderQuestionReplies_OrderQuestions_OrderQuestionId] FOREIGN KEY ([OrderQuestionId]) REFERENCES [OrderQuestions] ([Id]) ON DELETE CASCADE",
+        "CONSTRAINT [FK_OrderQuestionReplies_Users_SenderId] FOREIGN KEY ([SenderId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION"
+      ]
+    }
+  ],
+  "Replacements": [
+    {
+      "Before": "CREATE UNIQUE INDEX [IX_CartItems_CartId_ProductId] ON [CartItems] ([CartId], [ProductId]);",
+      "After": "CREATE UNIQUE INDEX [IX_CartItems_CartId_ProductId_ProductVariantId] ON [CartItems] ([CartId], [ProductId], [ProductVariantId]);",
+      "Reason": "Reviewed variant-aware uniqueness; verified old two-column unique index absent in production."
+    }
+  ],
+  "AddedStatements": [
+    "CREATE INDEX [IX_AiChatMessages_ConversationId_Id] ON [AiChatMessages] ([ConversationId], [Id]);",
+    "CREATE INDEX [IX_AiConversations_CustomerId] ON [AiConversations] ([CustomerId]);",
+    "CREATE INDEX [IX_AiConversations_CustomerId_Id] ON [AiConversations] ([CustomerId], [Id]);",
+    "CREATE UNIQUE INDEX [IX_BankTransferClaims_PaymentId] ON [BankTransferClaims] ([PaymentId]);",
+    "CREATE INDEX [IX_BankTransferClaims_ReviewedByUserId] ON [BankTransferClaims] ([ReviewedByUserId]);",
+    "CREATE UNIQUE INDEX [IX_BankTransferClaims_VerifiedTransactionId] ON [BankTransferClaims] ([VerifiedTransactionId]) WHERE [VerifiedTransactionId] IS NOT NULL;",
+    "CREATE INDEX [IX_BrandStorySlides_BrandStoryId] ON [BrandStorySlides] ([BrandStoryId]);",
+    "CREATE INDEX [IX_CakeRequests_CakeDesignId] ON [CakeRequests] ([CakeDesignId]);",
+    "CREATE INDEX [IX_CakeRequests_CustomerId_Id] ON [CakeRequests] ([CustomerId], [Id]);",
+    "CREATE INDEX [IX_CakeRequests_OrderId] ON [CakeRequests] ([OrderId]);",
+    "CREATE INDEX [IX_CakeRequests_ReviewedById] ON [CakeRequests] ([ReviewedById]);",
+    "CREATE INDEX [IX_CalendarEvents_BranchId] ON [CalendarEvents] ([BranchId]);",
+    "CREATE INDEX [IX_CalendarEvents_CreatedByUserId] ON [CalendarEvents] ([CreatedByUserId]);",
+    "CREATE INDEX [IX_CalendarEvents_EndAt] ON [CalendarEvents] ([EndAt]);",
+    "CREATE INDEX [IX_CalendarEvents_OrderId] ON [CalendarEvents] ([OrderId]);",
+    "CREATE INDEX [IX_CalendarEvents_StartAt] ON [CalendarEvents] ([StartAt]);",
+    "CREATE INDEX [IX_CalendarEvents_VendorId] ON [CalendarEvents] ([VendorId]);",
+    "CREATE INDEX [IX_CatalogAttribute_CategoryId] ON [CatalogAttribute] ([CategoryId]);",
+    "CREATE INDEX [IX_CatalogAttribute_ProductTypeId] ON [CatalogAttribute] ([ProductTypeId]);",
+    "CREATE INDEX [IX_CatalogAttribute_SubCategoryId] ON [CatalogAttribute] ([SubCategoryId]);",
+    "CREATE INDEX [IX_ChatMessages_CustomerId_Id] ON [ChatMessages] ([CustomerId], [Id]);",
+    "CREATE INDEX [IX_ChatMessages_SenderId] ON [ChatMessages] ([SenderId]);",
+    "CREATE INDEX [IX_CodCollections_CollectedByUserId] ON [CodCollections] ([CollectedByUserId]);",
+    "CREATE UNIQUE INDEX [IX_CodCollections_PaymentId] ON [CodCollections] ([PaymentId]);",
+    "CREATE UNIQUE INDEX [IX_CustomerReturnRequests_OrderId] ON [CustomerReturnRequests] ([OrderId]);",
+    "CREATE INDEX [IX_CustomerReturnRequests_UserId_Id] ON [CustomerReturnRequests] ([UserId], [Id]);",
+    "CREATE INDEX [IX_CustomGiftBoxes_CustomerId] ON [CustomGiftBoxes] ([CustomerId]);",
+    "CREATE INDEX [IX_CustomGiftBoxes_CustomerId_Id] ON [CustomGiftBoxes] ([CustomerId], [Id]);",
+    "CREATE INDEX [IX_CustomGiftBoxes_GiftBoxTemplateId] ON [CustomGiftBoxes] ([GiftBoxTemplateId]);",
+    "CREATE INDEX [IX_CustomGiftBoxes_OrderId] ON [CustomGiftBoxes] ([OrderId]);",
+    "CREATE UNIQUE INDEX [IX_CustomGiftBoxItems_CustomGiftBoxId_ProductId] ON [CustomGiftBoxItems] ([CustomGiftBoxId], [ProductId]);",
+    "CREATE INDEX [IX_CustomGiftBoxItems_ProductId] ON [CustomGiftBoxItems] ([ProductId]);",
+    "CREATE INDEX [IX_Deliveries_DeliveryStaffId] ON [Deliveries] ([DeliveryStaffId]);",
+    "CREATE UNIQUE INDEX [IX_GiftBoxAllowedProducts_GiftBoxTemplateId_ProductId] ON [GiftBoxAllowedProducts] ([GiftBoxTemplateId], [ProductId]);",
+    "CREATE INDEX [IX_GiftBoxAllowedProducts_ProductId] ON [GiftBoxAllowedProducts] ([ProductId]);",
+    "CREATE UNIQUE INDEX [IX_GiftBoxDefaultItem_GiftBoxTemplateId_ProductId] ON [GiftBoxDefaultItem] ([GiftBoxTemplateId], [ProductId]);",
+    "CREATE INDEX [IX_GiftBoxDefaultItem_ProductId] ON [GiftBoxDefaultItem] ([ProductId]);",
+    "CREATE INDEX [IX_OrderItems_SellerVendorId] ON [OrderItems] ([SellerVendorId]);",
+    "CREATE INDEX [IX_OrderQuestionReplies_OrderQuestionId_CreatedAt] ON [OrderQuestionReplies] ([OrderQuestionId], [CreatedAt]);",
+    "CREATE INDEX [IX_OrderQuestionReplies_SenderId] ON [OrderQuestionReplies] ([SenderId]);",
+    "CREATE INDEX [IX_OrderQuestions_AssignedVendorId] ON [OrderQuestions] ([AssignedVendorId]);",
+    "CREATE INDEX [IX_OrderQuestions_CustomerId] ON [OrderQuestions] ([CustomerId]);",
+    "CREATE INDEX [IX_OrderQuestions_OrderId_CreatedAt] ON [OrderQuestions] ([OrderId], [CreatedAt]);",
+    "CREATE INDEX [IX_OrderQuestions_OrderItemId] ON [OrderQuestions] ([OrderItemId]);",
+    "CREATE UNIQUE INDEX [IX_Payments_Provider_TransactionReference] ON [Payments] ([Provider], [TransactionReference]) WHERE [Provider] = N'PayHere' AND [TransactionReference] IS NOT NULL;",
+    "CREATE INDEX [IX_PermissionAuditLogs_ChangedAt] ON [PermissionAuditLogs] ([ChangedAt]);",
+    "CREATE INDEX [IX_PermissionAuditLogs_ChangedByUserId] ON [PermissionAuditLogs] ([ChangedByUserId]);",
+    "CREATE INDEX [IX_ProductAttributeValue_AttributeId] ON [ProductAttributeValue] ([AttributeId]);",
+    "CREATE UNIQUE INDEX [IX_ProductAttributeValue_ProductId_AttributeId] ON [ProductAttributeValue] ([ProductId], [AttributeId]);",
+    "CREATE INDEX [IX_ProductContentSections_ProductId_SortOrder] ON [ProductContentSections] ([ProductId], [SortOrder]);",
+    "CREATE INDEX [IX_ProductMedia_ProductId_SortOrder] ON [ProductMedia] ([ProductId], [SortOrder]);",
+    "CREATE UNIQUE INDEX [IX_ProductOptions_ProductId_Name] ON [ProductOptions] ([ProductId], [Name]);",
+    "CREATE UNIQUE INDEX [IX_ProductOptionValues_ProductOptionId_Value] ON [ProductOptionValues] ([ProductOptionId], [Value]);",
+    "CREATE INDEX [IX_ProductQuestions_AnsweredById] ON [ProductQuestions] ([AnsweredById]);",
+    "CREATE INDEX [IX_ProductQuestions_CustomerId_Id] ON [ProductQuestions] ([CustomerId], [Id]);",
+    "CREATE INDEX [IX_ProductQuestions_ProductId_Id] ON [ProductQuestions] ([ProductId], [Id]);",
+    "CREATE INDEX [IX_ProductReturns_OrderId] ON [ProductReturns] ([OrderId]);",
+    "CREATE UNIQUE INDEX [IX_ProductReturns_ReturnNumber] ON [ProductReturns] ([ReturnNumber]);",
+    "CREATE INDEX [IX_Products_SellerVendorId] ON [Products] ([SellerVendorId]);",
+    "CREATE INDEX [IX_ProductSpecifications_ProductId_SortOrder] ON [ProductSpecifications] ([ProductId], [SortOrder]);",
+    "CREATE INDEX [IX_ProductVariantImages_ProductVariantId] ON [ProductVariantImages] ([ProductVariantId]);",
+    "CREATE UNIQUE INDEX [IX_ProductVariants_ProductId_CombinationKey] ON [ProductVariants] ([ProductId], [CombinationKey]);",
+    "CREATE UNIQUE INDEX [IX_ProductVariants_SKU] ON [ProductVariants] ([SKU]);",
+    "CREATE INDEX [IX_ProductVariantValues_ProductOptionValueId] ON [ProductVariantValues] ([ProductOptionValueId]);",
+    "CREATE INDEX [IX_ProductVideos_ProductId_SortOrder] ON [ProductVideos] ([ProductId], [SortOrder]);",
+    "CREATE INDEX [IX_ReturnItems_OrderItemId] ON [ReturnItems] ([OrderItemId]);",
+    "CREATE INDEX [IX_ReturnItems_ProductReturnId] ON [ReturnItems] ([ProductReturnId]);",
+    "CREATE UNIQUE INDEX [IX_ReturnPolicies_Scope_TargetId] ON [ReturnPolicies] ([Scope], [TargetId]);",
+    "CREATE INDEX [IX_ReturnStatusHistories_ProductReturnId] ON [ReturnStatusHistories] ([ProductReturnId]);",
+    "CREATE UNIQUE INDEX [IX_RolePermissions_RoleName_PermissionKey] ON [RolePermissions] ([RoleName], [PermissionKey]);",
+    "CREATE INDEX [IX_StaffMessages_RecipientId_SenderId_Id] ON [StaffMessages] ([RecipientId], [SenderId], [Id]);",
+    "CREATE INDEX [IX_StaffMessages_SenderId_RecipientId_Id] ON [StaffMessages] ([SenderId], [RecipientId], [Id]);",
+    "CREATE UNIQUE INDEX [IX_StoreFollows_StoreId_UserId] ON [StoreFollows] ([StoreId], [UserId]);",
+    "CREATE INDEX [IX_StoreFollows_UserId] ON [StoreFollows] ([UserId]);",
+    "CREATE INDEX [IX_SupportFaqs_IsPublished_DisplayOrder] ON [SupportFaqs] ([IsPublished], [DisplayOrder]);",
+    "CREATE INDEX [IX_TodoTasks_AssignedToUserId] ON [TodoTasks] ([AssignedToUserId]);",
+    "CREATE INDEX [IX_TodoTasks_BranchId] ON [TodoTasks] ([BranchId]);",
+    "CREATE INDEX [IX_TodoTasks_CreatedByUserId] ON [TodoTasks] ([CreatedByUserId]);",
+    "CREATE INDEX [IX_TodoTasks_DeliveryId] ON [TodoTasks] ([DeliveryId]);",
+    "CREATE INDEX [IX_TodoTasks_IsDeleted_Status_DueAt] ON [TodoTasks] ([IsDeleted], [Status], [DueAt]);",
+    "CREATE INDEX [IX_TodoTasks_OrderId] ON [TodoTasks] ([OrderId]);",
+    "CREATE INDEX [IX_TodoTasks_VendorId] ON [TodoTasks] ([VendorId]);",
+    "CREATE INDEX [IX_VendorBranches_BranchId] ON [VendorBranches] ([BranchId]);",
+    "CREATE UNIQUE INDEX [IX_VendorBranches_VendorId_BranchId] ON [VendorBranches] ([VendorId], [BranchId]);",
+    "CREATE INDEX [IX_VendorProducts_ProductId] ON [VendorProducts] ([ProductId]);",
+    "CREATE UNIQUE INDEX [IX_VendorProducts_VendorId_ProductId] ON [VendorProducts] ([VendorId], [ProductId]);",
+    "CREATE INDEX [IX_VendorUserAccesses_UserId] ON [VendorUserAccesses] ([UserId]);",
+    "CREATE UNIQUE INDEX [IX_VendorUserAccesses_VendorId_UserId] ON [VendorUserAccesses] ([VendorId], [UserId]);"
+  ]
+}

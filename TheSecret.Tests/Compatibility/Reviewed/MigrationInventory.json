@@ -1,0 +1,435 @@
+{
+  "Review": "Read-only production verification, 28 November 2026. This fixture never changes the database or fabricates missing migration classes.",
+  "Production": [
+    {
+      "MigrationId": "20261109171247_InitialOrders",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110040030_AddPayments",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110040858_AddDeliveries",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110042726_AddCategories",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110043401_AddProductImages",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110064357_AddNotifications",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110065918_AddCoupons",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110071354_AddMarketingBanners",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110072415_AddStoreSettings",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110081814_AddProductReviews",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110091022_AlignProductReviewModeration",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110113100_PersistUserAuthentication",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110122648_PersistAllApiData",
+      "ProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261112105318_AddBannerPlacements",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261112114723_AddProductExpiryDates",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261112151021_AddDealOfWeek",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261112160512_AddFeaturedProducts",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113043939_AddStorePickupAvailability",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113071654_AddProductClassifications",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113081030_AddWishlistTable",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113092912_AddCategoryDeliveryPolicies",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113101657_AddBranchInventory",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113123000_AddBranchDeliveryPricing",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113152849_AddBranchDistrict",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114081340_AddManagementModules",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114114416_AlignTaskAndPermissionModels",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114114506_AddBankTransferAndCodCollection",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114153351_AddBankTransferProof",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114153536_AddPaymentConfigurationAndCodFee",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114155640_AddPayHereBillingAndReference",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114183330_AddStandardDeliveryDayRange",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115052436_AddPrivateStaffMessages",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115055605_AddCustomerProductQuestions",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115101711_AddAiChatAndDeliveryStaff",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115104542_AddCustomerChatControls",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115174218_AddCustomerAccountProfileAndReturns",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261116142505_AddReviewPhotos",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261116191328_AddReturnsCakesGiftBoxesAndVariants",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117081449_AddCustomOrderDesignsAndCheckout",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117083636_AddCakeCatalogHierarchyAndDefaultPackages",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117141334_GiftBoxPresetsAndCustomization",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117144653_CatalogAttributesAndProductDetails",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117145040_VariantCartAndOrderSelection",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121150525_AddWebsiteBranding",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121152516_AddVendorStores",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121152827_SnapshotSellerOnOrderItems",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121171502_AddFullImageBanners",
+      "ProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261126105927_InitialCreate",
+      "ProductVersion": "8.0.33"
+    }
+  ],
+  "HistoricalGit": [
+    {
+      "MigrationId": "20261109171247_InitialOrders",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110040030_AddPayments",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110040858_AddDeliveries",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110042726_AddCategories",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110043401_AddProductImages",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110064357_AddNotifications",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110065918_AddCoupons",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110071354_AddMarketingBanners",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110072415_AddStoreSettings",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110081814_AddProductReviews",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110091022_AlignProductReviewModeration",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110113100_PersistUserAuthentication",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261110122648_PersistAllApiData",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "10.0.13"
+    },
+    {
+      "MigrationId": "20261112105318_AddBannerPlacements",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261112114723_AddProductExpiryDates",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261112151021_AddDealOfWeek",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261112160512_AddFeaturedProducts",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113043939_AddStorePickupAvailability",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113071654_AddProductClassifications",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113081030_AddWishlistTable",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113092912_AddCategoryDeliveryPolicies",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113101657_AddBranchInventory",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113123000_AddBranchDeliveryPricing",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261113152849_AddBranchDistrict",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114081340_AddManagementModules",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114114416_AlignTaskAndPermissionModels",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114114506_AddBankTransferAndCodCollection",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114153351_AddBankTransferProof",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114153536_AddPaymentConfigurationAndCodFee",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114155640_AddPayHereBillingAndReference",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261114183330_AddStandardDeliveryDayRange",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115052436_AddPrivateStaffMessages",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115055605_AddCustomerProductQuestions",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115101711_AddAiChatAndDeliveryStaff",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115104542_AddCustomerChatControls",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261115174218_AddCustomerAccountProfileAndReturns",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261116142505_AddReviewPhotos",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261116191328_AddReturnsCakesGiftBoxesAndVariants",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117081449_AddCustomOrderDesignsAndCheckout",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117141334_GiftBoxPresetsAndCustomization",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117144653_CatalogAttributesAndProductDetails",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261117145040_VariantCartAndOrderSelection",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121150525_AddWebsiteBranding",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121152516_AddVendorStores",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121152827_SnapshotSellerOnOrderItems",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    },
+    {
+      "MigrationId": "20261121171502_AddFullImageBanners",
+      "GitCommit": "4bb581d",
+      "DesignerProductVersion": "8.0.33"
+    }
+  ],
+  "CurrentAssembly": [
+    "20261126105927_InitialCreate"
+  ],
+  "MissingHistoricalSource": [
+    "20261117083636_AddCakeCatalogHierarchyAndDefaultPackages"
+  ]
+}

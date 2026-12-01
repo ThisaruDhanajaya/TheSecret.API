@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reference only: replace placeholders privately on the host. Never commit the filled file. -->
+<!-- Preserve existing integration variables (SMTP, AI, PayHere, routing, media paths).
+     Do not replace a populated hosting web.config with this reference wholesale.
+     Ensure DOTNET_ENVIRONMENT is unset or Production; it overrides ASPNETCORE_ENVIRONMENT.
+     XML-escape private values. Retain the existing JWT key during this deployment. -->
+<configuration>
+  <location path="." inheritInChildApplications="false">
+    <system.webServer>
+      <handlers>
+        <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
+      </handlers>
+      <aspNetCore processPath="dotnet" arguments=".\TheSecret.API.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+        <environmentVariables>
+          <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="REPLACE_WITH_Production" />
+          <environmentVariable name="ConnectionStrings__DefaultConnection" value="REPLACE_WITH_PRIVATE_HOST_CONNECTION_STRING" />
+          <environmentVariable name="Jwt__SigningKey" value="REPLACE_WITH_EXISTING_PRIVATE_PRODUCTION_SIGNING_KEY" />
+          <environmentVariable name="Hosting__AllowedOrigins__0" value="REPLACE_WITH_EXACT_HTTPS_FRONTEND_ORIGIN" />
+          <environmentVariable name="Hosting__AllowedOrigins__1" value="REPLACE_WITH_EXACT_HTTPS_ADMIN_FRONTEND_ORIGIN" />
+        </environmentVariables>
+      </aspNetCore>
+    </system.webServer>
+  </location>
+</configuration>

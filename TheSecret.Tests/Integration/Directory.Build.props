@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)TestSupport.cs" Link="TestSupport.cs" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\TheSecret.API\TheSecret.API.csproj" />
+  </ItemGroup>
+</Project>
